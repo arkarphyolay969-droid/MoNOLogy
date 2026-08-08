@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MM Digital Store</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: var(--tg-theme-bg-color, #0f1115);
+    --text: var(--tg-theme-text-color, #f2f2f2);
+    --hint: var(--tg-theme-hint-color, #8a8f98);
+    --link: var(--tg-theme-link-color, #6ab6ff);
+    --button: var(--tg-theme-button-color, #2ea6ff);
+    --button-text: var(--tg-theme-button-text-color, #ffffff);
+    --secondary-bg: var(--tg-theme-secondary-bg-color, #1b1e24);
+    --accent: #2ea6ff;
+    --accent-2: #ffb020;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 16px;
+    padding-bottom: 90px;
+  }
+
+  header {
+    padding: 8px 4px 20px 4px;
+  }
+
+  header h1 {
+    font-size: 22px;
+    margin: 0 0 4px 0;
+    letter-spacing: -0.02em;
+  }
+
+  header p {
+    margin: 0;
+    color: var(--hint);
+    font-size: 14px;
+  }
+
+  .category {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--hint);
+    margin: 24px 4px 10px 4px;
+  }
+
+  .card {
+    background: var(--secondary-bg);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.15s ease;
+  }
+
+  .card:active {
+    transform: scale(0.98);
+  }
+
+  .card-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .icon.vpn { background: linear-gradient(135deg, #2ea6ff, #1a5fb4); }
+  .icon.capcut { background: linear-gradient(135deg, #ffb020, #d97706); }
+
+  .card-info {
+    min-width: 0;
+  }
+
+  .card-info .name {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-info .duration {
+    font-size: 13px;
+    color: var(--hint);
+    margin-top: 2px;
+  }
+
+  .price {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .footer-note {
+    text-align: center;
+    color: var(--hint);
+    font-size: 12px;
+    margin-top: 28px;
+    line-height: 1.6;
+  }
+
+  .selected {
+    outline: 2px solid var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MM Digital Store</h1>
+  <p>Product ရွေးပြီး Order Now ကိုနှိပ်ပါ</p>
+</header>
+
+<div class="category">VPN Premium</div>
+<div class="card" data-id="vpn_1m" data-name="VPN Premium - 1 Month" data-price="3,000 MMK">
+  <div class="card-left">
+    <div class="icon vpn">🔒</div>
+    <div class="card-info">
+      <div class="name">VPN Premium</div>
+      <div class="duration">1 Month</div>
+    </div>
+  </div>
+  <div class="price">3,000 MMK</div>
+</div>
+<div class="card" data-id="vpn_1y" data-name="VPN Premium - 1 Year" data-price="25,000 MMK">
+  <div class="card-left">
+    <div class="icon vpn">🔒</div>
+    <div class="card-info">
+      <div class="name">VPN Premium</div>
+      <div class="duration">1 Year</div>
+    </div>
+  </div>
+  <div class="price">25,000 MMK</div>
+</div>
+
+<div class="category">CapCut Pro</div>
+<div class="card" data-id="capcut_1m" data-name="CapCut Pro - 1 Month" data-price="2,500 MMK">
+  <div class="card-left">
+    <div class="icon capcut">🎬</div>
+    <div class="card-info">
+      <div class="name">CapCut Pro</div>
+      <div class="duration">1 Month</div>
+    </div>
+  </div>
+  <div class="price">2,500 MMK</div>
+</div>
+<div class="card" data-id="capcut_1y" data-name="CapCut Pro - 1 Year" data-price="20,000 MMK">
+  <div class="card-left">
+    <div class="icon capcut">🎬</div>
+    <div class="card-info">
+      <div class="name">CapCut Pro</div>
+      <div class="duration">1 Year</div>
+    </div>
+  </div>
+  <div class="price">20,000 MMK</div>
+</div>
+
+<div class="footer-note">
+  Product ကိုနှိပ်လိုက်ရင် bot ထဲကို order information<br>အလိုအလျောက် ပို့ပေးပါလိမ့်မယ်
+</div>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.ready();
+  tg.expand();
+
+  let selectedProduct = null;
+
+  const cards = document.querySelectorAll('.card');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      cards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+
+      selectedProduct = {
+        id: card.dataset.id,
+        name: card.dataset.name,
+        price: card.dataset.price
+      };
+
+      tg.MainButton.setText(`Order Now — ${selectedProduct.price}`);
+      tg.MainButton.show();
+    });
+  });
+
+  tg.MainButton.onClick(() => {
+    if (!selectedProduct) return;
+
+    // Sends the selection back to the bot as data
+    tg.sendData(JSON.stringify(selectedProduct));
+  });
+</script>
+
+</body>
+</html>
